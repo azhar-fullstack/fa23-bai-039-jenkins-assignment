@@ -1,0 +1,25 @@
+﻿=== docker stats samples (controller + agent) during build 5, 12/09/2026 17:10:12
+--- 17:10:15
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+a9b2a5bd496d   fa23-bai-039-jenkins-controller   58.93%    716.5MiB / 2GiB     34.98%    13.8MB / 47.2MB   92.7MB / 308MB   84
+a2802bb7d036   fa23-bai-039-jenkins-agent        10.77%    137.2MiB / 1GiB     13.40%    2.87MB / 2.72MB   0B / 270kB       67
+--- 17:10:20
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+a9b2a5bd496d   fa23-bai-039-jenkins-controller   7.00%     719.8MiB / 2GiB     35.15%    14.2MB / 47.6MB   92.7MB / 310MB   92
+a2802bb7d036   fa23-bai-039-jenkins-agent        111.82%   156.8MiB / 1GiB     15.31%    3.21MB / 3.13MB   0B / 274kB       66
+--- 17:10:24
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+a9b2a5bd496d   fa23-bai-039-jenkins-controller   54.85%    721MiB / 2GiB       35.21%    14.6MB / 47.9MB   92.7MB / 314MB   92
+a2802bb7d036   fa23-bai-039-jenkins-agent        13.71%    127MiB / 1GiB       12.40%    3.58MB / 3.51MB   0B / 279kB       65
+--- 17:10:29
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+a9b2a5bd496d   fa23-bai-039-jenkins-controller   0.89%     719.9MiB / 2GiB     35.15%    14.6MB / 47.9MB   92.7MB / 314MB   90
+a2802bb7d036   fa23-bai-039-jenkins-agent        0.98%     126.4MiB / 1GiB     12.34%    3.58MB / 3.51MB   0B / 319kB       65
+--- 17:10:33
+CONTAINER ID   NAME                              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+a9b2a5bd496d   fa23-bai-039-jenkins-controller   0.70%     720.1MiB / 2GiB     35.16%    14.6MB / 47.9MB   92.7MB / 314MB   90
+a2802bb7d036   fa23-bai-039-jenkins-agent        1.20%     126.3MiB / 1GiB     12.33%    3.58MB / 3.52MB   0B / 319kB       62
+=== limits
+/fa23-bai-039-jenkins-controller cpus=2000000000 memory=2147483648
+/fa23-bai-039-jenkins-agent cpus=1500000000 memory=1073741824
+

@@ -1,0 +1,260 @@
+﻿Started by an SCM change
+Obtained Jenkinsfile from git https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on fa23-bai-039-linux in /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Fetching changes from the remote Git repository
+ > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.git # timeout=10
+ > git config remote.origin.url https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git # timeout=10
+Fetching upstream changes from https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision df1bea381c255b84ff49bcaac149088c6e134347 (refs/remotes/origin/main)
+Commit message: "Defect (Task 6 demo): disable registration number validation"
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f df1bea381c255b84ff49bcaac149088c6e134347 # timeout=10
+ > git rev-list --no-walk f0b9426c796fee3882d2b61628b6e1b4266eb278 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-09T12:05:15.234Z] Selected Git installation does not exist. Using Default
+[2026-12-09T12:05:15.235Z] The recommended git tool is: NONE
+[2026-12-09T12:05:15.247Z] No credentials specified
+[2026-12-09T12:05:15.262Z] Fetching changes from the remote Git repository
+[2026-12-09T12:05:15.252Z]  > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.git # timeout=10
+[2026-12-09T12:05:15.272Z]  > git config remote.origin.url https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git # timeout=10
+[2026-12-09T12:05:15.288Z] Fetching upstream changes from https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git
+[2026-12-09T12:05:15.288Z]  > git --version # timeout=10
+[2026-12-09T12:05:15.298Z]  > git --version # 'git version 2.47.3'
+[2026-12-09T12:05:15.299Z]  > git fetch --tags --force --progress -- https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-09T12:05:16.447Z] Checking out Revision df1bea381c255b84ff49bcaac149088c6e134347 (refs/remotes/origin/main)
+[2026-12-09T12:05:16.481Z] Commit message: "Defect (Task 6 demo): disable registration number validation"
+[Pipeline] sh
+[2026-12-09T12:05:16.854Z] + git log -1 --pretty=Commit: %H%nAuthor: %an%nMessage: %s
+[2026-12-09T12:05:16.854Z] Commit: df1bea381c255b84ff49bcaac149088c6e134347
+[2026-12-09T12:05:16.854Z] Author: azhar-fullstack
+[2026-12-09T12:05:16.854Z] Message: Defect (Task 6 demo): disable registration number validation
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Environment Check)
+[Pipeline] echo
+[2026-12-09T12:05:17.150Z] Job name     : fa23-bai-039-assignment-pipeline
+[Pipeline] echo
+[2026-12-09T12:05:17.192Z] Build number : 2
+[Pipeline] echo
+[2026-12-09T12:05:17.228Z] Agent name   : fa23-bai-039-linux
+[Pipeline] sh
+[2026-12-09T12:05:16.435Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-09T12:05:16.451Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-09T12:05:16.460Z]  > git checkout -f df1bea381c255b84ff49bcaac149088c6e134347 # timeout=10
+[2026-12-09T12:05:17.559Z] + rm -rf reports
+[2026-12-09T12:05:17.560Z] + mkdir -p reports
+[2026-12-09T12:05:17.560Z] + echo job_name=fa23-bai-039-assignment-pipeline
+[2026-12-09T12:05:17.560Z] + echo build_number=2
+[2026-12-09T12:05:17.560Z] + echo agent_name=fa23-bai-039-linux
+[2026-12-09T12:05:17.560Z] + + hostname
+[2026-12-09T12:05:17.560Z] tee reports/build-info.txt
+[2026-12-09T12:05:17.560Z] job_name=fa23-bai-039-assignment-pipeline
+[2026-12-09T12:05:17.560Z] build_number=2
+[2026-12-09T12:05:17.560Z] agent_name=fa23-bai-039-linux
+[2026-12-09T12:05:17.560Z] + echo agent_hostname=fa23-bai-039-jenkins-agent
+[2026-12-09T12:05:17.560Z] + echo workspace=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:05:17.560Z] + echo git_commit=df1bea381c255b84ff49bcaac149088c6e134347
+[2026-12-09T12:05:17.560Z] agent_hostname=fa23-bai-039-jenkins-agent
+[2026-12-09T12:05:17.560Z] workspace=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:05:17.560Z] git_commit=df1bea381c255b84ff49bcaac149088c6e134347
+[2026-12-09T12:05:17.560Z] + python3 --version
+[2026-12-09T12:05:17.560Z] + echo python=Python 3.13.5
+[2026-12-09T12:05:17.560Z] python=Python 3.13.5
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Install Dependencies)
+[Pipeline] sh
+[2026-12-09T12:05:18.109Z] + python3 -m venv .venv
+[2026-12-09T12:05:20.681Z] + . .venv/bin/activate
+[2026-12-09T12:05:20.681Z] + deactivate nondestructive
+[2026-12-09T12:05:20.681Z] + [ -n  ]
+[2026-12-09T12:05:20.681Z] + [ -n  ]
+[2026-12-09T12:05:20.681Z] + hash -r
+[2026-12-09T12:05:20.681Z] + [ -n  ]
+[2026-12-09T12:05:20.681Z] + unset VIRTUAL_ENV
+[2026-12-09T12:05:20.681Z] + unset VIRTUAL_ENV_PROMPT
+[2026-12-09T12:05:20.681Z] + [ ! nondestructive = nondestructive ]
+[2026-12-09T12:05:20.681Z] + uname
+[2026-12-09T12:05:20.681Z] + export VIRTUAL_ENV=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv
+[2026-12-09T12:05:20.681Z] + _OLD_VIRTUAL_PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:05:20.681Z] + PATH=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:05:20.681Z] + export PATH
+[2026-12-09T12:05:20.682Z] + VIRTUAL_ENV_PROMPT=.venv
+[2026-12-09T12:05:20.682Z] + export VIRTUAL_ENV_PROMPT
+[2026-12-09T12:05:20.682Z] + [ -n  ]
+[2026-12-09T12:05:20.682Z] + [ -z  ]
+[2026-12-09T12:05:20.682Z] + _OLD_VIRTUAL_PS1=$ 
+[2026-12-09T12:05:20.682Z] + PS1=(.venv) $ 
+[2026-12-09T12:05:20.682Z] + export PS1
+[2026-12-09T12:05:20.682Z] + hash -r
+[2026-12-09T12:05:20.682Z] + pip install -r requirements.txt
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: flask>=3.0.0 in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 1)) (3.1.3)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: pytest>=8.0.0 in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 2)) (9.2.0)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: blinker>=1.9.0 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (1.9.0)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: click>=8.1.3 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (8.5.1)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: itsdangerous>=2.2.0 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (2.2.0)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: jinja2>=3.1.2 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (3.1.6)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: markupsafe>=2.1.1 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (3.0.4)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: werkzeug>=3.1.0 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (3.1.9)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: iniconfig>=2 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (2.3.1)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: packaging>=24 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (26.4)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: pluggy<2,>=1.6 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (1.7.0)
+[2026-12-09T12:05:21.260Z] Requirement already satisfied: pygments>=2.15 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (2.21.0)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-09T12:05:21.890Z] + . .venv/bin/activate
+[2026-12-09T12:05:21.890Z] + deactivate nondestructive
+[2026-12-09T12:05:21.890Z] + [ -n  ]
+[2026-12-09T12:05:21.890Z] + [ -n  ]
+[2026-12-09T12:05:21.890Z] + hash -r
+[2026-12-09T12:05:21.890Z] + [ -n  ]
+[2026-12-09T12:05:21.890Z] + unset VIRTUAL_ENV
+[2026-12-09T12:05:21.890Z] + unset VIRTUAL_ENV_PROMPT
+[2026-12-09T12:05:21.890Z] + [ ! nondestructive = nondestructive ]
+[2026-12-09T12:05:21.890Z] + uname
+[2026-12-09T12:05:21.890Z] + export VIRTUAL_ENV=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv
+[2026-12-09T12:05:21.890Z] + _OLD_VIRTUAL_PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:05:21.890Z] + PATH=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:05:21.890Z] + export PATH
+[2026-12-09T12:05:21.890Z] + VIRTUAL_ENV_PROMPT=.venv
+[2026-12-09T12:05:21.890Z] + export VIRTUAL_ENV_PROMPT
+[2026-12-09T12:05:21.890Z] + [ -n  ]
+[2026-12-09T12:05:21.890Z] + [ -z  ]
+[2026-12-09T12:05:21.890Z] + _OLD_VIRTUAL_PS1=$ 
+[2026-12-09T12:05:21.890Z] + PS1=(.venv) $ 
+[2026-12-09T12:05:21.890Z] + export PS1
+[2026-12-09T12:05:21.890Z] + hash -r
+[2026-12-09T12:05:21.890Z] + rc=0
+[2026-12-09T12:05:21.890Z] + python -m pytest --junitxml=reports/junit.xml
+[2026-12-09T12:05:22.464Z] + rc=1
+[2026-12-09T12:05:22.464Z] + cat reports/pytest-output.txt
+[2026-12-09T12:05:22.464Z] ============================= test session starts ==============================
+[2026-12-09T12:05:22.464Z] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv/bin/python
+[2026-12-09T12:05:22.464Z] cachedir: .pytest_cache
+[2026-12-09T12:05:22.464Z] rootdir: /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:05:22.464Z] configfile: pytest.ini
+[2026-12-09T12:05:22.464Z] testpaths: tests
+[2026-12-09T12:05:22.464Z] collecting ... collected 3 items
+[2026-12-09T12:05:22.464Z] 
+[2026-12-09T12:05:22.464Z] tests/test_portal.py::test_complete_details_and_valid_url_are_saved PASSED [ 33%]
+[2026-12-09T12:05:22.464Z] tests/test_portal.py::test_missing_registration_number_is_rejected FAILED [ 66%]
+[2026-12-09T12:05:22.464Z] tests/test_portal.py::test_invalid_submission_url_is_rejected PASSED     [100%]
+[2026-12-09T12:05:22.464Z] 
+[2026-12-09T12:05:22.464Z] =================================== FAILURES ===================================
+[2026-12-09T12:05:22.464Z] _________________ test_missing_registration_number_is_rejected _________________
+[2026-12-09T12:05:22.464Z] 
+[2026-12-09T12:05:22.464Z] client = <FlaskClient <Flask 'app'>>
+[2026-12-09T12:05:22.464Z] clean_data = PosixPath('/tmp/pytest-of-jenkins/pytest-1/test_missing_registration_numb0/submissions.json')
+[2026-12-09T12:05:22.464Z] 
+[2026-12-09T12:05:22.464Z]     def test_missing_registration_number_is_rejected(client, clean_data):
+[2026-12-09T12:05:22.464Z]         """Missing registration number → rejected with validation message."""
+[2026-12-09T12:05:22.464Z]         response = client.post(
+[2026-12-09T12:05:22.464Z]             "/",
+[2026-12-09T12:05:22.464Z]             data={
+[2026-12-09T12:05:22.464Z]                 "name": "Azhar Mehmood",
+[2026-12-09T12:05:22.464Z]                 "reg_no": "",
+[2026-12-09T12:05:22.464Z]                 "title": "DevOps Lab Mid",
+[2026-12-09T12:05:22.464Z]                 "url": "https://github.com/azhar-fullstack/devops-labmid-portal",
+[2026-12-09T12:05:22.465Z]             },
+[2026-12-09T12:05:22.465Z]             follow_redirects=True,
+[2026-12-09T12:05:22.465Z]         )
+[2026-12-09T12:05:22.465Z]         assert response.status_code == 200
+[2026-12-09T12:05:22.465Z]         body = response.get_data(as_text=True)
+[2026-12-09T12:05:22.465Z] >       assert "Registration number is required." in body
+[2026-12-09T12:05:22.465Z] E       assert 'Registration number is required.' in '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Assignment Submission Portal</title>\n  <link rel="stylesheet" href="/static/style.css">\n</head>\n<body>\n  <header>\n    <h1>Assignment Submission Portal</h1>\n    <p>DevOps Lab Mid — CSC418 | COMSATS Attock</p>\n  </header>\n\n  <main>\n    \n      \n        <ul class="messages">\n          \n            <li class="success">Submission saved successfully.</li>\n          \n        </ul>\n      \n    \n\n    <section class="card">\n      <h2>New submission</h2>\n      <form method="post" action="/">\n        <label>Name\n          <input type="text" name="name" value="" placeholder="Azhar Mehmood">\n        </label>\n        <label>Registration number\n          <input type="text" name="reg_no" value="" placeholder="FA23-BAI-039">\n        </label>\n        <label>Assignment title\n          <input type="text" name="title" value="" placeholder="Lab Mid Portal">\n        </label>\n        <label>Submission URL\n          <input type="text" name="url" value="" placeholder="https://github.com/you/repo">\n        </label>\n        <button type="submit">Submit</button>\n      </form>\n    </section>\n\n    <section class="card">\n      <h2>Saved submissions</h2>\n      \n        <table>\n          <thead>\n            <tr>\n              <th>Name</th>\n              <th>Reg. No</th>\n              <th>Title</th>\n              <th>URL</th>\n            </tr>\n          </thead>\n          <tbody>\n            \n              <tr>\n                <td>Azhar Mehmood</td>\n                <td></td>\n                <td>DevOps Lab Mid</td>\n                <td><a href="https://github.com/azhar-fullstack/devops-labmid-portal" target="_blank" rel="noopener">https://github.com/azhar-fullstack/devops-labmid-portal</a></td>\n              </tr>\n            \n          </tbody>\n        </table>\n      \n    </section>\n  </main>\n</body>\n</html>'
+[2026-12-09T12:05:22.465Z] 
+[2026-12-09T12:05:22.465Z] tests/test_portal.py:67: AssertionError
+[2026-12-09T12:05:22.465Z] - generated xml file: /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/reports/junit.xml -
+[2026-12-09T12:05:22.465Z] =========================== short test summary info ============================
+[2026-12-09T12:05:22.465Z] FAILED tests/test_portal.py::test_missing_registration_number_is_rejected - assert 'Registration number is required.' in '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Assignment Submission Portal</title>\n  <link rel="stylesheet" href="/static/style.css">\n</head>\n<body>\n  <header>\n    <h1>Assignment Submission Portal</h1>\n    <p>DevOps Lab Mid — CSC418 | COMSATS Attock</p>\n  </header>\n\n  <main>\n    \n      \n        <ul class="messages">\n          \n            <li class="success">Submission saved successfully.</li>\n          \n        </ul>\n      \n    \n\n    <section class="card">\n      <h2>New submission</h2>\n      <form method="post" action="/">\n        <label>Name\n          <input type="text" name="name" value="" placeholder="Azhar Mehmood">\n        </label>\n        <label>Registration number\n          <input type="text" name="reg_no" value="" placeholder="FA23-BAI-039">\n        </label>\n        <label>Assignment title\n          <input type="text" name="title" value="" placeholder="Lab Mid Portal">\n        </label>\n        <label>Submission URL\n          <input type="text" name="url" value="" placeholder="https://github.com/you/repo">\n        </label>\n        <button type="submit">Submit</button>\n      </form>\n    </section>\n\n    <section class="card">\n      <h2>Saved submissions</h2>\n      \n        <table>\n          <thead>\n            <tr>\n              <th>Name</th>\n              <th>Reg. No</th>\n              <th>Title</th>\n              <th>URL</th>\n            </tr>\n          </thead>\n          <tbody>\n            \n              <tr>\n                <td>Azhar Mehmood</td>\n                <td></td>\n                <td>DevOps Lab Mid</td>\n                <td><a href="https://github.com/azhar-fullstack/devops-labmid-portal" target="_blank" rel="noopener">https://github.com/azhar-fullstack/devops-labmid-portal</a></td>\n              </tr>\n            \n          </tbody>\n        </table>\n      \n    </section>\n  </main>\n</body>\n</html>'
+[2026-12-09T12:05:22.465Z] ========================= 1 failed, 2 passed in 0.29s ==========================
+[2026-12-09T12:05:22.465Z] + exit 1
+[Pipeline] }
+[2026-12-09T12:05:22.581Z] ERROR: script returned exit code 1
+[2026-12-09T12:05:22.581Z] Setting overall build result to FAILURE
+[Pipeline] // catchError
+Post stage
+[Pipeline] junit
+[2026-12-09T12:05:22.695Z] Recording test results
+[2026-12-09T12:05:22.763Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Generate Report)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-09T12:05:23.586Z] + python3 scripts/generate_report.py reports/junit.xml reports/test-report.json
+[2026-12-09T12:05:23.586Z] {"total": 3, "passed": 2, "failed": 1, "overall_status": "failed"}
+[2026-12-09T12:05:23.586Z] Wrote reports/test-report.json
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archive Artifacts)
+[Pipeline] archiveArtifacts
+[2026-12-09T12:05:23.959Z] Archiving artifacts
+[2026-12-09T12:05:23.995Z] Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Send Report)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-09T12:05:24.754Z] + python3 scripts/send_report.py reports/test-report.json http://host.docker.internal:5001/report
+[2026-12-09T12:05:24.754Z] Sent report to http://host.docker.internal:5001/report -> HTTP 200
+[2026-12-09T12:05:24.755Z] {"history":"E:\\Code\\Uni\\DEV\\LabAssignment3\\fa23-bai-039-jenkins-assignment\\report-history\\test-report-failed-20261209T120524Z.json","ok":true,"saved_as":"E:\\Code\\Uni\\DEV\\LabAssignment3\\fa23-bai-039-jenkins-assignment\\test-report.json"}
+[2026-12-09T12:05:24.755Z] 
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-09T12:05:25.151Z] Pipeline finished: FAILURE (agent fa23-bai-039-linux)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: FAILURE
+

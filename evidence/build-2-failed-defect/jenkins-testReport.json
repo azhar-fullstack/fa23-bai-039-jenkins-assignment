@@ -1,0 +1,27 @@
+{
+  "_class" : "hudson.tasks.junit.TestResult",
+  "failCount" : 1,
+  "passCount" : 2,
+  "skipCount" : 0,
+  "suites" : [
+    {
+      "cases" : [
+        {
+          "errorDetails" : null,
+          "name" : "test_complete_details_and_valid_url_are_saved",
+          "status" : "PASSED"
+        },
+        {
+          "errorDetails" : "assert 'Registration number is required.' in '<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n  <meta charset=\"UTF-8\">\\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\\n  <title>Assignment Submission Portal</title>\\n  <link rel=\"stylesheet\" href=\"/static/style.css\">\\n</head>\\n<body>\\n  <header>\\n    <h1>Assignment Submission Portal</h1>\\n    <p>DevOps Lab Mid — CSC418 | COMSATS Attock</p>\\n  </header>\\n\\n  <main>\\n    \\n      \\n        <ul class=\"messages\">\\n          \\n     ...\u000a[truncated; full report in element text]",
+          "name" : "test_missing_registration_number_is_rejected",
+          "status" : "FAILED"
+        },
+        {
+          "errorDetails" : null,
+          "name" : "test_invalid_submission_url_is_rejected",
+          "status" : "PASSED"
+        }
+      ]
+    }
+  ]
+}

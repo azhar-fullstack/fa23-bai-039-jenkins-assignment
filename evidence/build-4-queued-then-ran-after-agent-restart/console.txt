@@ -1,0 +1,233 @@
+﻿Started by user Azhar Mehmood (FA23-BAI-039)
+Obtained Jenkinsfile from git https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Still waiting to schedule task
+‘fa23-bai-039-linux’ is offline
+Running on fa23-bai-039-linux in /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git # timeout=10
+Fetching upstream changes from https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 72ad2027bd7997577705b4b0f67943f57db511fe (refs/remotes/origin/main)
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 72ad2027bd7997577705b4b0f67943f57db511fe # timeout=10
+Commit message: "Fix (Task 6 demo): restore registration number validation"
+ > git rev-list --no-walk 72ad2027bd7997577705b4b0f67943f57db511fe # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-09T12:09:21.444Z] Selected Git installation does not exist. Using Default
+[2026-12-09T12:09:21.444Z] The recommended git tool is: NONE
+[2026-12-09T12:09:21.498Z] No credentials specified
+[2026-12-09T12:09:21.525Z] Fetching changes from the remote Git repository
+[2026-12-09T12:09:21.508Z]  > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.git # timeout=10
+[2026-12-09T12:09:21.535Z]  > git config remote.origin.url https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git # timeout=10
+[2026-12-09T12:09:21.547Z] Fetching upstream changes from https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git
+[2026-12-09T12:09:21.547Z]  > git --version # timeout=10
+[2026-12-09T12:09:21.553Z]  > git --version # 'git version 2.47.3'
+[2026-12-09T12:09:21.553Z]  > git fetch --tags --force --progress -- https://github.com/azhar-fullstack/fa23-bai-039-jenkins-assignment.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-09T12:09:22.859Z] Checking out Revision 72ad2027bd7997577705b4b0f67943f57db511fe (refs/remotes/origin/main)
+[2026-12-09T12:09:22.894Z] Commit message: "Fix (Task 6 demo): restore registration number validation"
+[Pipeline] sh
+[2026-12-09T12:09:22.845Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-09T12:09:22.863Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-09T12:09:22.874Z]  > git checkout -f 72ad2027bd7997577705b4b0f67943f57db511fe # timeout=10
+[2026-12-09T12:09:23.532Z] + git log -1 --pretty=Commit: %H%nAuthor: %an%nMessage: %s
+[2026-12-09T12:09:23.532Z] Commit: 72ad2027bd7997577705b4b0f67943f57db511fe
+[2026-12-09T12:09:23.532Z] Author: azhar-fullstack
+[2026-12-09T12:09:23.532Z] Message: Fix (Task 6 demo): restore registration number validation
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Environment Check)
+[Pipeline] echo
+[2026-12-09T12:09:23.701Z] Job name     : fa23-bai-039-assignment-pipeline
+[Pipeline] echo
+[2026-12-09T12:09:23.736Z] Build number : 4
+[Pipeline] echo
+[2026-12-09T12:09:23.773Z] Agent name   : fa23-bai-039-linux
+[Pipeline] sh
+[2026-12-09T12:09:24.112Z] + rm -rf reports
+[2026-12-09T12:09:24.112Z] + mkdir -p reports
+[2026-12-09T12:09:24.112Z] + echo job_name=fa23-bai-039-assignment-pipeline
+[2026-12-09T12:09:24.112Z] + echo build_number=4
+[2026-12-09T12:09:24.112Z] + echo agent_name=fa23-bai-039-linux
+[2026-12-09T12:09:24.112Z] + tee reports/build-info.txt
+[2026-12-09T12:09:24.112Z] + hostname
+[2026-12-09T12:09:24.112Z] job_name=fa23-bai-039-assignment-pipeline
+[2026-12-09T12:09:24.112Z] build_number=4
+[2026-12-09T12:09:24.112Z] agent_name=fa23-bai-039-linux
+[2026-12-09T12:09:24.112Z] + echo agent_hostname=fa23-bai-039-jenkins-agent
+[2026-12-09T12:09:24.112Z] + echo workspace=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:09:24.112Z] agent_hostname=fa23-bai-039-jenkins-agent
+[2026-12-09T12:09:24.112Z] + echoworkspace=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:09:24.112Z]  git_commit=72ad2027bd7997577705b4b0f67943f57db511fe
+[2026-12-09T12:09:24.113Z] git_commit=72ad2027bd7997577705b4b0f67943f57db511fe
+[2026-12-09T12:09:24.113Z] + python3 --version
+[2026-12-09T12:09:24.113Z] + echo python=Python 3.13.5
+[2026-12-09T12:09:24.113Z] python=Python 3.13.5
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Install Dependencies)
+[Pipeline] sh
+[2026-12-09T12:09:24.616Z] + python3 -m venv .venv
+[2026-12-09T12:09:27.210Z] + . .venv/bin/activate
+[2026-12-09T12:09:27.210Z] + deactivate nondestructive
+[2026-12-09T12:09:27.210Z] + [ -n  ]
+[2026-12-09T12:09:27.210Z] + [ -n  ]
+[2026-12-09T12:09:27.210Z] + hash -r
+[2026-12-09T12:09:27.210Z] + [ -n  ]
+[2026-12-09T12:09:27.210Z] + unset VIRTUAL_ENV
+[2026-12-09T12:09:27.210Z] + unset VIRTUAL_ENV_PROMPT
+[2026-12-09T12:09:27.210Z] + [ ! nondestructive = nondestructive ]
+[2026-12-09T12:09:27.210Z] + uname
+[2026-12-09T12:09:27.210Z] + export VIRTUAL_ENV=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv
+[2026-12-09T12:09:27.210Z] + _OLD_VIRTUAL_PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:09:27.210Z] + PATH=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:09:27.210Z] + export PATH
+[2026-12-09T12:09:27.210Z] + VIRTUAL_ENV_PROMPT=.venv
+[2026-12-09T12:09:27.210Z] + export VIRTUAL_ENV_PROMPT
+[2026-12-09T12:09:27.210Z] + [ -n  ]
+[2026-12-09T12:09:27.210Z] + [ -z  ]
+[2026-12-09T12:09:27.210Z] + _OLD_VIRTUAL_PS1=$ 
+[2026-12-09T12:09:27.210Z] + PS1=(.venv) $ 
+[2026-12-09T12:09:27.210Z] + export PS1
+[2026-12-09T12:09:27.210Z] + hash -r
+[2026-12-09T12:09:27.210Z] + pip install -r requirements.txt
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: flask>=3.0.0 in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 1)) (3.1.3)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: pytest>=8.0.0 in ./.venv/lib/python3.13/site-packages (from -r requirements.txt (line 2)) (9.2.0)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: blinker>=1.9.0 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (1.9.0)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: click>=8.1.3 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (8.5.1)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: itsdangerous>=2.2.0 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (2.2.0)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: jinja2>=3.1.2 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (3.1.6)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: markupsafe>=2.1.1 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (3.0.4)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: werkzeug>=3.1.0 in ./.venv/lib/python3.13/site-packages (from flask>=3.0.0->-r requirements.txt (line 1)) (3.1.9)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: iniconfig>=2 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (2.3.1)
+[2026-12-09T12:09:27.210Z] Requirement already satisfied: packaging>=24 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (26.4)
+[2026-12-09T12:09:27.211Z] Requirement already satisfied: pluggy<2,>=1.6 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (1.7.0)
+[2026-12-09T12:09:27.211Z] Requirement already satisfied: pygments>=2.15 in ./.venv/lib/python3.13/site-packages (from pytest>=8.0.0->-r requirements.txt (line 2)) (2.21.0)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-09T12:09:28.007Z] + . .venv/bin/activate
+[2026-12-09T12:09:28.007Z] + deactivate nondestructive
+[2026-12-09T12:09:28.007Z] + [ -n  ]
+[2026-12-09T12:09:28.007Z] + [ -n  ]
+[2026-12-09T12:09:28.007Z] + hash -r
+[2026-12-09T12:09:28.007Z] + [ -n  ]
+[2026-12-09T12:09:28.007Z] + unset VIRTUAL_ENV
+[2026-12-09T12:09:28.007Z] + unset VIRTUAL_ENV_PROMPT
+[2026-12-09T12:09:28.007Z] + [ ! nondestructive = nondestructive ]
+[2026-12-09T12:09:28.007Z] + uname
+[2026-12-09T12:09:28.007Z] + export VIRTUAL_ENV=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv
+[2026-12-09T12:09:28.007Z] + _OLD_VIRTUAL_PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:09:28.007Z] + PATH=/home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[2026-12-09T12:09:28.007Z] + export PATH
+[2026-12-09T12:09:28.007Z] + VIRTUAL_ENV_PROMPT=.venv
+[2026-12-09T12:09:28.007Z] + export VIRTUAL_ENV_PROMPT
+[2026-12-09T12:09:28.007Z] + [ -n  ]
+[2026-12-09T12:09:28.007Z] + [ -z  ]
+[2026-12-09T12:09:28.007Z] + _OLD_VIRTUAL_PS1=$ 
+[2026-12-09T12:09:28.007Z] + PS1=(.venv) $ 
+[2026-12-09T12:09:28.007Z] + export PS1
+[2026-12-09T12:09:28.007Z] + hash -r
+[2026-12-09T12:09:28.007Z] + rc=0
+[2026-12-09T12:09:28.007Z] + python -m pytest --junitxml=reports/junit.xml
+[2026-12-09T12:09:28.583Z] + cat reports/pytest-output.txt
+[2026-12-09T12:09:28.583Z] ============================= test session starts ==============================
+[2026-12-09T12:09:28.583Z] platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/.venv/bin/python
+[2026-12-09T12:09:28.583Z] cachedir: .pytest_cache
+[2026-12-09T12:09:28.583Z] rootdir: /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:09:28.583Z] configfile: pytest.ini
+[2026-12-09T12:09:28.583Z] testpaths: tests
+[2026-12-09T12:09:28.583Z] collecting ... collected 3 items
+[2026-12-09T12:09:28.583Z] 
+[2026-12-09T12:09:28.583Z] tests/test_portal.py::test_complete_details_and_valid_url_are_saved PASSED [ 33%]
+[2026-12-09T12:09:28.583Z] tests/test_portal.py::test_missing_registration_number_is_rejected PASSED [ 66%]
+[2026-12-09T12:09:28.583Z] tests/test_portal.py::test_invalid_submission_url_is_rejected PASSED     [100%]
+[2026-12-09T12:09:28.583Z] 
+[2026-12-09T12:09:28.583Z] - generated xml file: /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline/reports/junit.xml -
+[2026-12-09T12:09:28.583Z] ============================== 3 passed in 0.16s ===============================
+[2026-12-09T12:09:28.583Z] + exit 0
+[Pipeline] }
+[Pipeline] // catchError
+Post stage
+[Pipeline] junit
+[2026-12-09T12:09:28.705Z] Recording test results
+[2026-12-09T12:09:30.098Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Generate Report)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-09T12:09:30.684Z] + python3 scripts/generate_report.py reports/junit.xml reports/test-report.json
+[2026-12-09T12:09:30.684Z] {"total": 3, "passed": 3, "failed": 0, "overall_status": "passed"}
+[2026-12-09T12:09:30.684Z] Wrote reports/test-report.json
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archive Artifacts)
+[Pipeline] archiveArtifacts
+[2026-12-09T12:09:31.006Z] Archiving artifacts
+[2026-12-09T12:09:31.199Z] Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Send Report)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
+[2026-12-09T12:09:31.846Z] + python3 scripts/send_report.py reports/test-report.json http://host.docker.internal:5001/report
+[2026-12-09T12:09:31.846Z] Sent report to http://host.docker.internal:5001/report -> HTTP 200
+[2026-12-09T12:09:31.846Z] {"history":"E:\\Code\\Uni\\DEV\\LabAssignment3\\fa23-bai-039-jenkins-assignment\\report-history\\test-report-passed-20261209T120931Z.json","ok":true,"saved_as":"E:\\Code\\Uni\\DEV\\LabAssignment3\\fa23-bai-039-jenkins-assignment\\test-report.json"}
+[2026-12-09T12:09:31.846Z] 
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-09T12:09:32.181Z] Pipeline finished: SUCCESS (agent fa23-bai-039-linux)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+

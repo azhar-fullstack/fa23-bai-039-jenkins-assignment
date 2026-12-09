@@ -2,8 +2,8 @@
 Local HTTP receiver for CI test reports.
 
 Saves each completed report as test-report.json in the project root
-(or RECEIVER_OUT_DIR). Keep this running during demos, and expose it
-with a tunnel (ngrok / cloudflared) so GitHub Actions can reach it.
+(or RECEIVER_OUT_DIR). Run it on the host PC (0.0.0.0:5001) before any Jenkins build; the
+Jenkins agent container posts to http://host.docker.internal:5001/report.
 """
 
 from __future__ import annotations

@@ -1,0 +1,27 @@
+{
+  "_class" : "hudson.tasks.junit.TestResult",
+  "failCount" : 0,
+  "passCount" : 3,
+  "skipCount" : 0,
+  "suites" : [
+    {
+      "cases" : [
+        {
+          "errorDetails" : null,
+          "name" : "test_complete_details_and_valid_url_are_saved",
+          "status" : "PASSED"
+        },
+        {
+          "errorDetails" : null,
+          "name" : "test_missing_registration_number_is_rejected",
+          "status" : "PASSED"
+        },
+        {
+          "errorDetails" : null,
+          "name" : "test_invalid_submission_url_is_rejected",
+          "status" : "PASSED"
+        }
+      ]
+    }
+  ]
+}

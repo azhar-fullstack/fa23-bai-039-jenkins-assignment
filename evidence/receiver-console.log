@@ -1,0 +1,4 @@
+Report receiver on http://127.0.0.1:5001/report
+Writes: E:\Code\Uni\DEV\LabAssignment3\fa23-bai-039-jenkins-assignment\test-report.json
+ * Serving Flask app 'receiver'
+ * Debug mode: off

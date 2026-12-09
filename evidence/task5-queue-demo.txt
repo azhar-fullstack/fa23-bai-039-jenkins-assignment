@@ -1,0 +1,160 @@
+﻿=== 12/09/2026 17:08:21 STEP 1: stop the agent (controller keeps running)
+fa23-bai-039-jenkins-agent
+NAMES                             STATUS
+fa23-bai-039-jenkins-agent        Exited (143) Less than a second ago
+fa23-bai-039-jenkins-controller   Up 10 minutes
+=== agent status in Jenkins
+{
+    "_class":  "hudson.slaves.SlaveComputer",
+    "displayName":  "fa23-bai-039-linux",
+    "offline":  true,
+    "offlineCauseReason":  "Connection was broken"
+}
+=== 12/09/2026 17:08:31 STEP 2: trigger build (Build Now)
+201
+=== 12/09/2026 17:08:51 build queue (build waits)
+{
+    "_class":  "hudson.model.Queue",
+    "items":  [
+                  {
+                      "_class":  "hudson.model.Queue$BuildableItem",
+                      "blocked":  false,
+                      "buildable":  true,
+                      "id":  8,
+                      "inQueueSince":  1796818113187,
+                      "stuck":  true,
+                      "task":  {
+                                   "_class":  "org.jenkinsci.plugins.workflow.support.steps.ExecutorStepExecution$PlaceholderTask",
+                                   "name":  "part of fa23-bai-039-assignment-pipeline #4"
+                               },
+                      "why":  "‘fa23-bai-039-linux’ is offline"
+                  }
+              ]
+}
+=== job inQueue / last build
+{
+    "_class":  "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+    "lastBuild":  {
+                      "_class":  "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+                      "number":  4,
+                      "result":  null
+                  },
+    "inQueue":  false
+}
+=== 12/09/2026 17:09:11 still queued?
+{
+    "_class":  "hudson.model.Queue",
+    "items":  [
+                  {
+                      "_class":  "hudson.model.Queue$BuildableItem",
+                      "id":  8,
+                      "why":  "‘fa23-bai-039-linux’ is offline"
+                  }
+              ]
+}
+=== 12/09/2026 17:09:11 STEP 3: start the agent again
+fa23-bai-039-jenkins-agent
+
+=== 12/09/2026 17:09:40 after agent restart
+NAMES                             STATUS
+fa23-bai-039-jenkins-agent        Up 28 seconds
+fa23-bai-039-jenkins-controller   Up 12 minutes
+=== agent status
+{
+    "_class":  "hudson.slaves.SlaveComputer",
+    "displayName":  "fa23-bai-039-linux",
+    "offline":  false
+}
+=== queue now
+{
+    "_class":  "hudson.model.Queue",
+    "items":  [
+
+              ]
+}
+=== build 4 result
+{
+    "_class":  "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+    "actions":  [
+                    {
+                        "_class":  "hudson.model.CauseAction",
+                        "causes":  [
+                                       {
+                                           "_class":  "hudson.model.Cause$UserIdCause",
+                                           "shortDescription":  "Started by user Azhar Mehmood (FA23-BAI-039)"
+                                       }
+                                   ]
+                    },
+                    {
+                        "_class":  "org.jenkinsci.plugins.workflow.libs.LibrariesAction"
+                    },
+                    {
+
+                    },
+                    {
+                        "_class":  "hudson.plugins.git.util.BuildData"
+                    },
+                    {
+
+                    },
+                    {
+                        "_class":  "org.jenkinsci.plugins.workflow.cps.EnvActionImpl"
+                    },
+                    {
+                        "_class":  "hudson.tasks.junit.TestResultAction"
+                    },
+                    {
+
+                    },
+                    {
+
+                    },
+                    {
+
+                    },
+                    {
+
+                    },
+                    {
+
+                    },
+                    {
+
+                    },
+                    {
+                        "_class":  "org.jenkinsci.plugins.displayurlapi.actions.RunDisplayAction"
+                    },
+                    {
+                        "_class":  "org.jenkinsci.plugins.pipeline.modeldefinition.actions.RestartDeclarativePipelineAction"
+                    },
+                    {
+
+                    },
+                    {
+                        "_class":  "org.jenkinsci.plugins.workflow.job.views.FlowGraphAction"
+                    },
+                    {
+
+                    },
+                    {
+
+                    }
+                ],
+    "building":  false,
+    "number":  4,
+    "result":  "SUCCESS"
+}
+=== build 4 console (queue lines)
+
+Started by user Azhar Mehmood (FA23-BAI-039)
+‘fa23-bai-039-linux’ is offline
+Running on fa23-bai-039-linux in /home/jenkins/agent/workspace/fa23-bai-039-assignment-pipeline
+[2026-12-09T12:09:23.773Z] Agent name   : fa23-bai-039-linux
+[2026-12-09T12:09:31.846Z] Sent report to http://host.docker.internal:5001/report -> HTTP 200
+[2026-12-09T12:09:32.181Z] Pipeline finished: SUCCESS (agent fa23-bai-039-linux)
+Finished: SUCCESS
+=== docker stats while build 4 was running
+
+
+
+

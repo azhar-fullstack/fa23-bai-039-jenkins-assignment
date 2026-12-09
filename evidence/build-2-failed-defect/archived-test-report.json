@@ -1,0 +1,37 @@
+{
+  "student": "Azhar Mehmood",
+  "registration_number": "FA23-BAI-039",
+  "pipeline": "jenkins",
+  "job_name": "fa23-bai-039-assignment-pipeline",
+  "build_number": "2",
+  "build_url": "http://localhost:8080/job/fa23-bai-039-assignment-pipeline/2/",
+  "agent_name": "fa23-bai-039-linux",
+  "git_commit": "df1bea381c255b84ff49bcaac149088c6e134347",
+  "git_branch": "origin/main",
+  "execution_timestamp": "2026-12-09T12:05:23.368687+00:00",
+  "total": 3,
+  "passed": 2,
+  "failed": 1,
+  "skipped": 0,
+  "overall_status": "failed",
+  "tests": [
+    {
+      "name": "tests.test_portal::test_complete_details_and_valid_url_are_saved",
+      "result": "passed",
+      "duration_seconds": 0.02,
+      "failure_message": null
+    },
+    {
+      "name": "tests.test_portal::test_missing_registration_number_is_rejected",
+      "result": "failed",
+      "duration_seconds": 0.006,
+      "failure_message": "assert 'Registration number is required.' in '<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n  <meta charset=\"UTF-8\">\\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\\n  <title>Assignment Submission Portal</title>\\n  <link rel=\"stylesheet\" href=\"/static/style.css\">\\n</head>\\n<body>\\n  <header>\\n    <h1>Assignment Submission Portal</h1>\\n    <p>DevOps Lab Mid \u2014 CSC418 | COMSATS Attock</p>\\n  </header>\\n\\n  <main>\\n    \\n      \\n        <ul class=\"messages\">\\n          \\n     ...\n[truncated; full report in element text]\nclient = <FlaskClient <Flask 'app'>>\nclean_data = PosixPath('/tmp/pytest-of-jenkins/pytest-1/test_missing_registration_numb0/submissions.json')\n\n    def test_missing_registration_number_is_rejected(client, clean_data):\n        \"\"\"Missing registration number \u2192 rejected with validation message.\"\"\"\n        response = client.post(\n            \"/\",\n            data={\n                \"name\": \"Azhar Mehmood\",\n                \"reg_no\": \"\",\n                \"title\": \"DevOps Lab Mid\",\n                \"url\": \"https://github.com/azhar-fullstack/devops-labmid-portal\",\n            },\n            follow_redirects=True,\n        )\n        assert response.status_code == 200\n        body = response.get_data(as_text=True)\n>       assert \"Registration number is required.\" in body\nE       assert 'Registration number is required.' in '<!DOCTYPE html>\\n<html lang=\"en\">\\n<head>\\n  <meta charset=\"UTF-8\">\\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\\n  <title>Assignment Submission Portal</title>\\n  <link rel=\"stylesheet\" href=\"/static/style.css\">\\n</head>\\n<body>\\n  <header>\\n    <h1>Assignment Submission Portal</h1>\\n    <p>DevOps Lab Mid \u2014 CSC418 | COMSATS Attock</p>\\n  </header>\\n\\n  <main>\\n    \\n      \\n        <ul class=\"messages\">\\n          \\n            <li class=\"success\">Submission saved successfully.</li>\\n          \\n        </ul>\\n      \\n    \\n\\n    <section class=\"card\">\\n      <h2>New submission</h2>\\n      <form "
+    },
+    {
+      "name": "tests.test_portal::test_invalid_submission_url_is_rejected",
+      "result": "passed",
+      "duration_seconds": 0.003,
+      "failure_message": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "student": "Azhar Mehmood",
+  "registration_number": "FA23-BAI-039",
+  "pipeline": "jenkins",
+  "job_name": "fa23-bai-039-assignment-pipeline",
+  "build_number": "5",
+  "build_url": "http://localhost:8080/job/fa23-bai-039-assignment-pipeline/5/",
+  "agent_name": "fa23-bai-039-linux",
+  "git_commit": "72ad2027bd7997577705b4b0f67943f57db511fe",
+  "git_branch": "origin/main",
+  "execution_timestamp": "2026-12-09T12:10:23.853314+00:00",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "overall_status": "passed",
+  "tests": [
+    {
+      "name": "tests.test_portal::test_complete_details_and_valid_url_are_saved",
+      "result": "passed",
+      "duration_seconds": 0.03,
+      "failure_message": null
+    },
+    {
+      "name": "tests.test_portal::test_missing_registration_number_is_rejected",
+      "result": "passed",
+      "duration_seconds": 0.006,
+      "failure_message": null
+    },
+    {
+      "name": "tests.test_portal::test_invalid_submission_url_is_rejected",
+      "result": "passed",
+      "duration_seconds": 0.005,
+      "failure_message": null
+    }
+  ]
+}
