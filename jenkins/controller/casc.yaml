@@ -1,0 +1,61 @@
+# Jenkins Configuration as Code - FA23-BAI-039 (Azhar Mehmood)
+jenkins:
+  systemMessage: "FA23-BAI-039 Jenkins Controller - Azhar Mehmood - CSC418 Assignment 3. Built-in executors = 0; builds run on agent fa23-bai-039-linux."
+  numExecutors: 0          # controller never runs builds
+  mode: EXCLUSIVE
+  slaveAgentPort: 50000
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          name: "Azhar Mehmood (FA23-BAI-039)"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: "fa23-bai-039-linux"
+        labelString: "fa23-bai-039-linux"
+        nodeDescription: "FA23-BAI-039 Linux build agent (Docker container fa23-bai-039-jenkins-agent)"
+        numExecutors: 2
+        mode: EXCLUSIVE
+        remoteFS: "/home/jenkins/agent"
+        launcher:
+          inbound:
+            webSocket: true
+            workDirSettings:
+              disabled: false
+              failIfWorkDirIsMissing: false
+              internalDir: "remoting"
+        retentionStrategy: "always"
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+
+jobs:
+  - script: >
+      pipelineJob('fa23-bai-039-assignment-pipeline') {
+        description('CSC418 Assignment 3 - FA23-BAI-039 - Jenkinsfile from GitHub, runs on agent label fa23-bai-039-linux')
+        properties {
+          pipelineTriggers {
+            triggers {
+              pollSCM { scmpoll_spec('H/2 * * * *') }
+            }
+          }
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${GITHUB_REPO_URL}') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }

@@ -1,0 +1,64 @@
+# CSC418 Assignment 3 - Jenkins Controller + Agent (FA23-BAI-039)
+# Start:  docker compose up -d --build
+# Stop:   docker compose down        (named volumes are kept)
+
+name: fa23-bai-039-jenkins
+
+services:
+  controller:
+    build: ./jenkins/controller
+    image: fa23-bai-039/jenkins-controller:lts-jdk21
+    container_name: fa23-bai-039-jenkins-controller
+    hostname: fa23-bai-039-jenkins-controller
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_casc/casc.yaml
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Xmx768m"
+      TZ: Asia/Karachi
+    ports:
+      - "8080:8080"     # Jenkins web UI
+      - "50000:50000"   # inbound agent TCP port
+    volumes:
+      - fa23-bai-039-jenkins-home:/var/jenkins_home
+    networks:
+      - fa23-bai-039-jenkins-network
+    cpus: 2.0
+    mem_limit: 2g
+    mem_reservation: 1g
+
+  agent:
+    build: ./jenkins/agent
+    image: fa23-bai-039/jenkins-agent:python
+    container_name: fa23-bai-039-jenkins-agent
+    hostname: fa23-bai-039-jenkins-agent
+    restart: unless-stopped
+    depends_on:
+      - controller
+    env_file: .env
+    environment:
+      JENKINS_URL: http://fa23-bai-039-jenkins-controller:8080
+      JENKINS_AGENT_NAME: fa23-bai-039-linux
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+      JENKINS_WEB_SOCKET: "true"
+      TZ: Asia/Karachi
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the agent reach the report receiver on the PC
+    volumes:
+      - fa23-bai-039-agent-workspace:/home/jenkins/agent
+    networks:
+      - fa23-bai-039-jenkins-network
+    cpus: 1.5
+    mem_limit: 1g
+    mem_reservation: 512m
+
+volumes:
+  fa23-bai-039-jenkins-home:
+    name: fa23-bai-039-jenkins-home
+  fa23-bai-039-agent-workspace:
+    name: fa23-bai-039-agent-workspace
+
+networks:
+  fa23-bai-039-jenkins-network:
+    name: fa23-bai-039-jenkins-network
+    driver: bridge
