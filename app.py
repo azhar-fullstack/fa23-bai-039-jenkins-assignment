@@ -36,8 +36,7 @@ def validate_submission(name: str, reg_no: str, title: str, url: str) -> list[st
     errors: list[str] = []
     if not name or not name.strip():
         errors.append("Name is required.")
-    # DEFECT (Task 6 demo): registration number check removed
-    if False and (not reg_no or not reg_no.strip()):
+    if not reg_no or not reg_no.strip():
         errors.append("Registration number is required.")
     if not title or not title.strip():
         errors.append("Assignment title is required.")
